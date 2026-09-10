@@ -19,6 +19,19 @@ import { Route as AuthenticatedInfoRouteImport } from './routes/_authenticated/i
 import { Route as AuthenticatedLecturesRouteImport } from './routes/_authenticated/lectures'
 import { Route as AuthenticatedScheduleRouteImport } from './routes/_authenticated/schedule'
 import { Route as AuthenticatedTimetableRouteImport } from './routes/_authenticated/timetable'
+import { Route as ApiAnnouncementsRouteImport } from './routes/api/announcements'
+import { Route as ApiCoursesRouteImport } from './routes/api/courses'
+import { Route as ApiSchoolInfoRouteImport } from './routes/api/school-info'
+import { Route as ApiTasksRouteImport } from './routes/api/tasks'
+import { Route as ApiTimetableRouteImport } from './routes/api/timetable'
+import { Route as ApiAuthMeRouteImport } from './routes/api/auth/me'
+import { Route as ApiAuthPasswordResetRouteImport } from './routes/api/auth/password-reset'
+import { Route as ApiAuthPasswordUpdateRouteImport } from './routes/api/auth/password-update'
+import { Route as ApiAuthRefreshRouteImport } from './routes/api/auth/refresh'
+import { Route as ApiAuthSignInRouteImport } from './routes/api/auth/sign-in'
+import { Route as ApiAuthSignOutRouteImport } from './routes/api/auth/sign-out'
+import { Route as ApiAuthSignUpRouteImport } from './routes/api/auth/sign-up'
+import { Route as ApiTasksTaskIdRouteImport } from './routes/api/tasks/$taskId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -70,6 +83,71 @@ const AuthenticatedTimetableRoute = AuthenticatedTimetableRouteImport.update({
   path: '/timetable',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiAnnouncementsRoute = ApiAnnouncementsRouteImport.update({
+  id: '/api/announcements',
+  path: '/api/announcements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCoursesRoute = ApiCoursesRouteImport.update({
+  id: '/api/courses',
+  path: '/api/courses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSchoolInfoRoute = ApiSchoolInfoRouteImport.update({
+  id: '/api/school-info',
+  path: '/api/school-info',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTasksRoute = ApiTasksRouteImport.update({
+  id: '/api/tasks',
+  path: '/api/tasks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTimetableRoute = ApiTimetableRouteImport.update({
+  id: '/api/timetable',
+  path: '/api/timetable',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthMeRoute = ApiAuthMeRouteImport.update({
+  id: '/api/auth/me',
+  path: '/api/auth/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthPasswordResetRoute = ApiAuthPasswordResetRouteImport.update({
+  id: '/api/auth/password-reset',
+  path: '/api/auth/password-reset',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthPasswordUpdateRoute = ApiAuthPasswordUpdateRouteImport.update({
+  id: '/api/auth/password-update',
+  path: '/api/auth/password-update',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthRefreshRoute = ApiAuthRefreshRouteImport.update({
+  id: '/api/auth/refresh',
+  path: '/api/auth/refresh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSignInRoute = ApiAuthSignInRouteImport.update({
+  id: '/api/auth/sign-in',
+  path: '/api/auth/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSignOutRoute = ApiAuthSignOutRouteImport.update({
+  id: '/api/auth/sign-out',
+  path: '/api/auth/sign-out',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSignUpRoute = ApiAuthSignUpRouteImport.update({
+  id: '/api/auth/sign-up',
+  path: '/api/auth/sign-up',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTasksTaskIdRoute = ApiTasksTaskIdRouteImport.update({
+  id: '/$taskId',
+  path: '/$taskId',
+  getParentRoute: () => ApiTasksRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -81,6 +159,19 @@ export interface FileRoutesByFullPath {
   '/lectures': typeof AuthenticatedLecturesRoute
   '/schedule': typeof AuthenticatedScheduleRoute
   '/timetable': typeof AuthenticatedTimetableRoute
+  '/api/announcements': typeof ApiAnnouncementsRoute
+  '/api/courses': typeof ApiCoursesRoute
+  '/api/school-info': typeof ApiSchoolInfoRoute
+  '/api/tasks': typeof ApiTasksRouteWithChildren
+  '/api/timetable': typeof ApiTimetableRoute
+  '/api/auth/me': typeof ApiAuthMeRoute
+  '/api/auth/password-reset': typeof ApiAuthPasswordResetRoute
+  '/api/auth/password-update': typeof ApiAuthPasswordUpdateRoute
+  '/api/auth/refresh': typeof ApiAuthRefreshRoute
+  '/api/auth/sign-in': typeof ApiAuthSignInRoute
+  '/api/auth/sign-out': typeof ApiAuthSignOutRoute
+  '/api/auth/sign-up': typeof ApiAuthSignUpRoute
+  '/api/tasks/$taskId': typeof ApiTasksTaskIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -92,6 +183,19 @@ export interface FileRoutesByTo {
   '/lectures': typeof AuthenticatedLecturesRoute
   '/schedule': typeof AuthenticatedScheduleRoute
   '/timetable': typeof AuthenticatedTimetableRoute
+  '/api/announcements': typeof ApiAnnouncementsRoute
+  '/api/courses': typeof ApiCoursesRoute
+  '/api/school-info': typeof ApiSchoolInfoRoute
+  '/api/tasks': typeof ApiTasksRouteWithChildren
+  '/api/timetable': typeof ApiTimetableRoute
+  '/api/auth/me': typeof ApiAuthMeRoute
+  '/api/auth/password-reset': typeof ApiAuthPasswordResetRoute
+  '/api/auth/password-update': typeof ApiAuthPasswordUpdateRoute
+  '/api/auth/refresh': typeof ApiAuthRefreshRoute
+  '/api/auth/sign-in': typeof ApiAuthSignInRoute
+  '/api/auth/sign-out': typeof ApiAuthSignOutRoute
+  '/api/auth/sign-up': typeof ApiAuthSignUpRoute
+  '/api/tasks/$taskId': typeof ApiTasksTaskIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -105,6 +209,19 @@ export interface FileRoutesById {
   '/_authenticated/lectures': typeof AuthenticatedLecturesRoute
   '/_authenticated/schedule': typeof AuthenticatedScheduleRoute
   '/_authenticated/timetable': typeof AuthenticatedTimetableRoute
+  '/api/announcements': typeof ApiAnnouncementsRoute
+  '/api/courses': typeof ApiCoursesRoute
+  '/api/school-info': typeof ApiSchoolInfoRoute
+  '/api/tasks': typeof ApiTasksRouteWithChildren
+  '/api/timetable': typeof ApiTimetableRoute
+  '/api/auth/me': typeof ApiAuthMeRoute
+  '/api/auth/password-reset': typeof ApiAuthPasswordResetRoute
+  '/api/auth/password-update': typeof ApiAuthPasswordUpdateRoute
+  '/api/auth/refresh': typeof ApiAuthRefreshRoute
+  '/api/auth/sign-in': typeof ApiAuthSignInRoute
+  '/api/auth/sign-out': typeof ApiAuthSignOutRoute
+  '/api/auth/sign-up': typeof ApiAuthSignUpRoute
+  '/api/tasks/$taskId': typeof ApiTasksTaskIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -118,6 +235,19 @@ export interface FileRouteTypes {
     | '/lectures'
     | '/schedule'
     | '/timetable'
+    | '/api/announcements'
+    | '/api/courses'
+    | '/api/school-info'
+    | '/api/tasks'
+    | '/api/timetable'
+    | '/api/auth/me'
+    | '/api/auth/password-reset'
+    | '/api/auth/password-update'
+    | '/api/auth/refresh'
+    | '/api/auth/sign-in'
+    | '/api/auth/sign-out'
+    | '/api/auth/sign-up'
+    | '/api/tasks/$taskId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -129,6 +259,19 @@ export interface FileRouteTypes {
     | '/lectures'
     | '/schedule'
     | '/timetable'
+    | '/api/announcements'
+    | '/api/courses'
+    | '/api/school-info'
+    | '/api/tasks'
+    | '/api/timetable'
+    | '/api/auth/me'
+    | '/api/auth/password-reset'
+    | '/api/auth/password-update'
+    | '/api/auth/refresh'
+    | '/api/auth/sign-in'
+    | '/api/auth/sign-out'
+    | '/api/auth/sign-up'
+    | '/api/tasks/$taskId'
   id:
     | '__root__'
     | '/'
@@ -141,12 +284,37 @@ export interface FileRouteTypes {
     | '/_authenticated/lectures'
     | '/_authenticated/schedule'
     | '/_authenticated/timetable'
+    | '/api/announcements'
+    | '/api/courses'
+    | '/api/school-info'
+    | '/api/tasks'
+    | '/api/timetable'
+    | '/api/auth/me'
+    | '/api/auth/password-reset'
+    | '/api/auth/password-update'
+    | '/api/auth/refresh'
+    | '/api/auth/sign-in'
+    | '/api/auth/sign-out'
+    | '/api/auth/sign-up'
+    | '/api/tasks/$taskId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  ApiAnnouncementsRoute: typeof ApiAnnouncementsRoute
+  ApiCoursesRoute: typeof ApiCoursesRoute
+  ApiSchoolInfoRoute: typeof ApiSchoolInfoRoute
+  ApiTasksRoute: typeof ApiTasksRouteWithChildren
+  ApiTimetableRoute: typeof ApiTimetableRoute
+  ApiAuthMeRoute: typeof ApiAuthMeRoute
+  ApiAuthPasswordResetRoute: typeof ApiAuthPasswordResetRoute
+  ApiAuthPasswordUpdateRoute: typeof ApiAuthPasswordUpdateRoute
+  ApiAuthRefreshRoute: typeof ApiAuthRefreshRoute
+  ApiAuthSignInRoute: typeof ApiAuthSignInRoute
+  ApiAuthSignOutRoute: typeof ApiAuthSignOutRoute
+  ApiAuthSignUpRoute: typeof ApiAuthSignUpRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -221,6 +389,97 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTimetableRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/announcements': {
+      id: '/api/announcements'
+      path: '/api/announcements'
+      fullPath: '/api/announcements'
+      preLoaderRoute: typeof ApiAnnouncementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/courses': {
+      id: '/api/courses'
+      path: '/api/courses'
+      fullPath: '/api/courses'
+      preLoaderRoute: typeof ApiCoursesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/school-info': {
+      id: '/api/school-info'
+      path: '/api/school-info'
+      fullPath: '/api/school-info'
+      preLoaderRoute: typeof ApiSchoolInfoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/tasks': {
+      id: '/api/tasks'
+      path: '/api/tasks'
+      fullPath: '/api/tasks'
+      preLoaderRoute: typeof ApiTasksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/timetable': {
+      id: '/api/timetable'
+      path: '/api/timetable'
+      fullPath: '/api/timetable'
+      preLoaderRoute: typeof ApiTimetableRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/me': {
+      id: '/api/auth/me'
+      path: '/api/auth/me'
+      fullPath: '/api/auth/me'
+      preLoaderRoute: typeof ApiAuthMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/password-reset': {
+      id: '/api/auth/password-reset'
+      path: '/api/auth/password-reset'
+      fullPath: '/api/auth/password-reset'
+      preLoaderRoute: typeof ApiAuthPasswordResetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/password-update': {
+      id: '/api/auth/password-update'
+      path: '/api/auth/password-update'
+      fullPath: '/api/auth/password-update'
+      preLoaderRoute: typeof ApiAuthPasswordUpdateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/refresh': {
+      id: '/api/auth/refresh'
+      path: '/api/auth/refresh'
+      fullPath: '/api/auth/refresh'
+      preLoaderRoute: typeof ApiAuthRefreshRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/sign-in': {
+      id: '/api/auth/sign-in'
+      path: '/api/auth/sign-in'
+      fullPath: '/api/auth/sign-in'
+      preLoaderRoute: typeof ApiAuthSignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/sign-out': {
+      id: '/api/auth/sign-out'
+      path: '/api/auth/sign-out'
+      fullPath: '/api/auth/sign-out'
+      preLoaderRoute: typeof ApiAuthSignOutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/sign-up': {
+      id: '/api/auth/sign-up'
+      path: '/api/auth/sign-up'
+      fullPath: '/api/auth/sign-up'
+      preLoaderRoute: typeof ApiAuthSignUpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/tasks/$taskId': {
+      id: '/api/tasks/$taskId'
+      path: '/$taskId'
+      fullPath: '/api/tasks/$taskId'
+      preLoaderRoute: typeof ApiTasksTaskIdRouteImport
+      parentRoute: typeof ApiTasksRoute
+    }
   }
 }
 
@@ -247,10 +506,34 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface ApiTasksRouteChildren {
+  ApiTasksTaskIdRoute: typeof ApiTasksTaskIdRoute
+}
+
+const ApiTasksRouteChildren: ApiTasksRouteChildren = {
+  ApiTasksTaskIdRoute: ApiTasksTaskIdRoute,
+}
+
+const ApiTasksRouteWithChildren = ApiTasksRoute._addFileChildren(
+  ApiTasksRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  ApiAnnouncementsRoute: ApiAnnouncementsRoute,
+  ApiCoursesRoute: ApiCoursesRoute,
+  ApiSchoolInfoRoute: ApiSchoolInfoRoute,
+  ApiTasksRoute: ApiTasksRouteWithChildren,
+  ApiTimetableRoute: ApiTimetableRoute,
+  ApiAuthMeRoute: ApiAuthMeRoute,
+  ApiAuthPasswordResetRoute: ApiAuthPasswordResetRoute,
+  ApiAuthPasswordUpdateRoute: ApiAuthPasswordUpdateRoute,
+  ApiAuthRefreshRoute: ApiAuthRefreshRoute,
+  ApiAuthSignInRoute: ApiAuthSignInRoute,
+  ApiAuthSignOutRoute: ApiAuthSignOutRoute,
+  ApiAuthSignUpRoute: ApiAuthSignUpRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
