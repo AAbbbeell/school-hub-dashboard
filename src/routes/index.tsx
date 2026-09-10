@@ -1,24 +1,94 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { SCHOOL_NAME } from "@/lib/portal";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "ABConnect School Portal — Announcements, Timetable & Lectures" },
+      {
+        name: "description",
+        content:
+          "Sign in to the ABConnect School portal to read announcements, check your timetable, plan your day and find school information.",
+      },
+      { property: "og:title", content: "ABConnect School Portal" },
+      {
+        property: "og:description",
+        content: "Announcements, timetable, lectures and school information in one place.",
+      },
+    ],
+  }),
+  component: Landing,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+const highlights = [
+  {
+    label: "Noticeboard",
+    title: "Announcements as they happen",
+    text: "Exam dates, library notices and events, posted by the school office.",
+  },
+  {
+    label: "Timetable",
+    title: "Your week, laid out",
+    text: "A full weekly grid with subjects, lecturers, rooms and times.",
+  },
+  {
+    label: "Planner",
+    title: "Plan your own day",
+    text: "Add your study tasks and reminders alongside your classes.",
+  },
+];
+
+function Landing() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background">
+      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+        <div className="flex items-center gap-2">
+          <span className="grid size-9 place-items-center rounded-md bg-primary font-display text-base font-semibold text-primary-foreground">
+            A
+          </span>
+          <span className="font-display text-sm font-semibold">{SCHOOL_NAME}</span>
+        </div>
+        <Link
+          to="/auth"
+          className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
+        >
+          Sign in
+        </Link>
+      </header>
+
+      <main className="mx-auto max-w-6xl px-6 pb-20">
+        <section className="border-b border-border py-14">
+          <p className="label-caps text-primary">School portal</p>
+          <h1 className="mt-4 max-w-3xl text-5xl leading-[1.05] md:text-6xl">
+            Everything happening at {SCHOOL_NAME}, in one place.
+          </h1>
+          <p className="mt-5 max-w-xl text-muted-foreground">
+            Students sign in to read announcements, follow their timetable, plan their day and look
+            up school information. Staff administrators keep it all up to date.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link
+              to="/auth"
+              className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
+            >
+              Sign in to the portal
+            </Link>
+            <span className="text-sm text-muted-foreground">
+              New here? Create your account on the same page.
+            </span>
+          </div>
+        </section>
+
+        <section className="grid gap-5 py-12 md:grid-cols-3">
+          {highlights.map((h) => (
+            <article key={h.label} className="rounded-xl border border-border bg-card p-5">
+              <p className="label-caps text-clay">{h.label}</p>
+              <h2 className="mt-2 text-lg">{h.title}</h2>
+              <p className="mt-2 text-sm text-muted-foreground">{h.text}</p>
+            </article>
+          ))}
+        </section>
+      </main>
     </div>
   );
 }
