@@ -67,7 +67,7 @@ function AuthPage() {
 
   return (
     <div className="grid min-h-screen bg-background md:grid-cols-2">
-      <div className="hero-gradient hidden flex-col justify-between p-10 text-primary-foreground md:flex">
+      <div className="hidden flex-col justify-between bg-ink p-10 text-ink-foreground md:flex">
         <div className="flex items-center gap-2">
           <span className="grid size-9 place-items-center rounded-md bg-primary font-display text-base font-semibold text-primary-foreground">
             A
@@ -98,7 +98,7 @@ function AuthPage() {
           </p>
 
           {checkEmail ? (
-            <div className="card-gradient mt-6 rounded-xl border border-border p-5 shadow-soft">
+            <div className="mt-6 rounded-xl border border-border bg-card p-5">
               <h2 className="text-lg">Check your email</h2>
               <p className="mt-2 text-sm text-muted-foreground">
                 We sent a confirmation link to {email}. Click it, then come back and sign in.

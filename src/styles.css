@@ -60,8 +60,6 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --shadow-soft: 0 2px 8px -2px hsl(220 15% 20% / 0.08);
-  --shadow-medium: 0 4px 16px -4px hsl(220 15% 20% / 0.12);
 }
 
 :root {
@@ -149,50 +147,21 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-weight: 400;
-    letter-spacing: 0;
   }
 
   h1,
   h2,
   h3,
-  h4,
-  h5,
-  h6 {
+  h4 {
     font-family: var(--font-display);
     font-weight: 600;
-    letter-spacing: 0;
-  }
-
-  button,
-  a,
-  input,
-  textarea,
-  select {
-    transition: var(--transition-standard);
+    letter-spacing: -0.01em;
   }
 }
 
 @utility label-caps {
-  font-family: var(--font-sans);
-  font-weight: 600;
+  font-family: var(--font-mono);
   font-size: 0.625rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-@utility hero-gradient {
-  background-image: var(--gradient-hero);
-}
-
-@utility card-gradient {
-  background-image: var(--gradient-card);
-}
-
-@utility shadow-soft {
-  box-shadow: var(--shadow-soft);
-}
-
-@utility shadow-medium {
-  box-shadow: var(--shadow-medium);
+  letter-spacing: 0.18em;
 }

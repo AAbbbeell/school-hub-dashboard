@@ -44,7 +44,7 @@ export function Shell({
   return (
     <div className="min-h-screen bg-background">
       <div className="mx-auto flex max-w-[1400px]">
-        <aside className="sticky top-0 hidden h-screen w-60 shrink-0 border-r border-border bg-card px-4 py-6 shadow-soft md:block">
+        <aside className="sticky top-0 hidden h-screen w-60 shrink-0 border-r border-border px-4 py-6 md:block">
           <Link to="/dashboard" className="flex items-center gap-2 px-2">
             <span className="grid size-9 place-items-center rounded-md bg-primary font-display text-base font-semibold text-primary-foreground">
               A
@@ -147,7 +147,7 @@ export function Panel({
   children: ReactNode;
 }) {
   return (
-    <section className="card-gradient rounded-xl border border-border p-5 shadow-soft">
+    <section className="rounded-xl border border-border bg-card p-5">
       {title || action ? (
         <div className="mb-4 flex items-center justify-between gap-3">
           {title ? <h2 className="text-lg">{title}</h2> : <span />}
