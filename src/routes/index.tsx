@@ -57,23 +57,23 @@ function Landing() {
       </header>
 
       <main className="mx-auto max-w-6xl px-6 pb-20">
-        <section className="border-b border-border py-14">
-          <p className="label-caps text-primary">School portal</p>
+        <section className="hero-gradient -mx-6 rounded-xl px-6 py-14 text-primary-foreground shadow-medium md:px-10">
+          <p className="label-caps text-primary-foreground/80">School portal</p>
           <h1 className="mt-4 max-w-3xl text-5xl leading-[1.05] md:text-6xl">
             Everything happening at {SCHOOL_NAME}, in one place.
           </h1>
-          <p className="mt-5 max-w-xl text-muted-foreground">
+          <p className="mt-5 max-w-xl text-primary-foreground/80">
             Students sign in to read announcements, follow their timetable, plan their day and look
             up school information. Staff administrators keep it all up to date.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               to="/auth"
-              className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
+              className="rounded-lg bg-card px-5 py-2.5 text-sm font-medium text-foreground shadow-soft transition-transform hover:-translate-y-0.5"
             >
               Sign in to the portal
             </Link>
-            <span className="text-sm text-muted-foreground">
+            <span className="text-sm text-primary-foreground/80">
               New here? Create your account on the same page.
             </span>
           </div>
@@ -81,7 +81,7 @@ function Landing() {
 
         <section className="grid gap-5 py-12 md:grid-cols-3">
           {highlights.map((h) => (
-            <article key={h.label} className="rounded-xl border border-border bg-card p-5">
+            <article key={h.label} className="card-gradient rounded-xl border border-border p-5 shadow-soft">
               <p className="label-caps text-clay">{h.label}</p>
               <h2 className="mt-2 text-lg">{h.title}</h2>
               <p className="mt-2 text-sm text-muted-foreground">{h.text}</p>
