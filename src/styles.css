@@ -179,3 +179,19 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
+
+@utility hero-gradient {
+  background-image: var(--gradient-hero);
+}
+
+@utility card-gradient {
+  background-image: var(--gradient-card);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-medium {
+  box-shadow: var(--shadow-medium);
+}
