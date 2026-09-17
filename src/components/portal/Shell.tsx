@@ -60,10 +60,10 @@ export function Shell({
               <Link
                 key={l.to}
                 to={l.to}
-                className="block rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                className="block rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
                 activeProps={{
                   className:
-                    "block rounded-lg px-3 py-2 text-sm font-medium bg-accent text-accent-foreground",
+                    "block rounded-lg px-3 py-2 text-sm font-medium bg-primary text-primary-foreground",
                 }}
               >
                 {l.label}
@@ -114,7 +114,7 @@ export function Shell({
                 className="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm text-muted-foreground"
                 activeProps={{
                   className:
-                    "whitespace-nowrap rounded-lg px-3 py-1.5 text-sm bg-accent text-accent-foreground font-medium",
+                    "whitespace-nowrap rounded-lg px-3 py-1.5 text-sm bg-primary text-primary-foreground font-medium",
                 }}
               >
                 {l.label}
@@ -129,7 +129,6 @@ export function Shell({
               </Link>
             ) : null}
           </nav>
-
           <div className="px-5 py-6 md:px-8 md:py-8">{children}</div>
         </main>
       </div>
@@ -158,3 +157,4 @@ export function Panel({
     </section>
   );
 }
+1
