@@ -157,4 +157,3 @@ export function Panel({
     </section>
   );
 }
-1234567
