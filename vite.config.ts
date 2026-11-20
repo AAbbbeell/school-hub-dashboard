@@ -9,7 +9,7 @@ export default defineConfig({
     tsconfigPaths(),
     tailwindcss(),
     tanstackStart({
-      serverEntry: "src/server.ts",
+      start: { entry: "src/server.ts" },
     }),
     react(),
   ],
